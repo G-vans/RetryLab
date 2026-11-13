@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  get "work_items/index"
+  get "work_items/show"
+  get "work_items/new"
   get "dashboard/index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
