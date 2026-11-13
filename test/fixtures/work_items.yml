@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  payload: MyText
+  status: MyString
+  failure_mode: MyString
+  attempts_count: 1
+  max_attempts: 1
+  next_run_at: 2026-11-13 14:35:47
+  last_error: MyText
+  idempotency_key: MyString
+  started_at: 2026-11-13 14:35:47
+  completed_at: 2026-11-13 14:35:47
+
+two:
+  name: MyString
+  payload: MyText
+  status: MyString
+  failure_mode: MyString
+  attempts_count: 1
+  max_attempts: 1
+  next_run_at: 2026-11-13 14:35:47
+  last_error: MyText
+  idempotency_key: MyString
+  started_at: 2026-11-13 14:35:47
+  completed_at: 2026-11-13 14:35:47
