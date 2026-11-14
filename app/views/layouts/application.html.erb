@@ -1,29 +1,79 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title><%= content_for(:title) || "Retry Lab" %></title>
+    <title>RetryLab | Background Job Monitor</title>
+
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Retry Lab">
-    <meta name="mobile-web-app-capable" content="yes">
+
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
-    <%= yield :head %>
+    <%= stylesheet_link_tag "application",
+          "data-turbo-track": "reload" %>
 
-    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
-    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
-
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
-
-    <%# Includes all stylesheet files in app/assets/stylesheets %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
-    <%= yield %>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">R</div>
+
+          <div>
+            <strong>RetryLab</strong>
+            <small>Job operations</small>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <span class="nav-label">WORKSPACE</span>
+
+          <%= link_to root_path,
+                class: "nav-link #{'active' if current_page?(root_path)}" do %>
+            Dashboard
+          <% end %>
+
+          <%= link_to work_items_path,
+                class: "nav-link #{'active' if current_page?(work_items_path)}" do %>
+            All tasks
+          <% end %>
+
+          <%= link_to new_work_item_path, class: "nav-link" do %>
+            Create task
+          <% end %>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="environment-dot"></span>
+          Development environment
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div>
+            <span class="eyebrow">BACKGROUND PROCESSING</span>
+            <h1>Operations dashboard</h1>
+          </div>
+
+          <%= link_to "New task",
+                new_work_item_path,
+                class: "button button-primary" %>
+        </header>
+
+        <div class="page-content">
+          <% if notice.present? %>
+            <div class="flash flash-notice"><%= notice %></div>
+          <% end %>
+
+          <% if alert.present? %>
+            <div class="flash flash-alert"><%= alert %></div>
+          <% end %>
+
+          <%= yield %>
+        </div>
+      </main>
+    </div>
   </body>
 </html>

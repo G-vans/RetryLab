@@ -1,2 +1,129 @@
-<h1>WorkItems#show</h1>
-<p>Find me in app/views/work_items/show.html.erb</p>
+<section class="page-heading">
+  <div>
+    <span class="eyebrow">TASK DETAILS</span>
+    <h2><%= @work_item.name %></h2>
+    <p>Inspect processing state, failures and execution history.</p>
+  </div>
+
+  <div class="heading-actions">
+    <% if @work_item.can_manually_retry? %>
+      <%= button_to "Retry task",
+            retry_work_item_path(@work_item),
+            method: :post,
+            class: "button button-primary" %>
+    <% end %>
+
+    <%= link_to "Back to tasks",
+          work_items_path,
+          class: "button button-secondary" %>
+  </div>
+</section>
+
+<section class="detail-grid">
+  <div class="panel">
+    <span class="detail-label">Current status</span>
+
+    <span class="status-badge status-<%= @work_item.status %>">
+      <%= @work_item.status.humanize %>
+    </span>
+  </div>
+
+  <div class="panel">
+    <span class="detail-label">Attempts in current cycle</span>
+
+    <strong class="detail-value">
+      <%= @work_item.attempts_count %> / <%= @work_item.max_attempts %>
+    </strong>
+  </div>
+
+  <div class="panel">
+    <span class="detail-label">Processing mode</span>
+
+    <strong class="detail-value">
+      <%= @work_item.failure_mode.humanize %>
+    </strong>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Task information</h2>
+      <p>Stored task metadata.</p>
+    </div>
+  </div>
+
+  <dl class="metadata-list">
+    <dt>Task ID</dt>
+    <dd><%= @work_item.id %></dd>
+
+    <dt>Idempotency key</dt>
+    <dd class="code-value"><%= @work_item.idempotency_key %></dd>
+
+    <dt>Created</dt>
+    <dd><%= l(@work_item.created_at, format: :long) %></dd>
+
+    <dt>Next retry</dt>
+    <dd>
+      <%= @work_item.next_run_at ?
+            l(@work_item.next_run_at, format: :long) : "Not scheduled" %>
+    </dd>
+
+    <dt>Last error</dt>
+    <dd><%= @work_item.last_error.presence || "None" %></dd>
+  </dl>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <h2>Execution history</h2>
+      <p>Every recorded attempt, in chronological order.</p>
+    </div>
+  </div>
+
+  <% if @attempts.any? %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Attempt</th>
+            <th>Status</th>
+            <th>Started</th>
+            <th>Duration</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @attempts.each do |attempt| %>
+            <tr>
+              <td>#<%= attempt.attempt_number %></td>
+
+              <td>
+                <span class="status-badge status-<%= attempt.status %>">
+                  <%= attempt.status.humanize %>
+                </span>
+              </td>
+
+              <td><%= l(attempt.started_at, format: :short) %></td>
+
+              <td>
+                <%= attempt.duration_ms ?
+                      "#{attempt.duration_ms} ms" : "—" %>
+              </td>
+
+              <td>
+                <%= attempt.error_message.presence || "—" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      No execution attempts have been recorded yet.
+    </div>
+  <% end %>
+</section>

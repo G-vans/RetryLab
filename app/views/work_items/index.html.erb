@@ -1,2 +1,60 @@
-<h1>WorkItems#index</h1>
-<p>Find me in app/views/work_items/index.html.erb</p>
+<section class="page-heading">
+  <div>
+    <h2>All tasks</h2>
+    <p>Inspect every task submitted to the processing system.</p>
+  </div>
+
+  <%= link_to "Create task",
+        new_work_item_path,
+        class: "button button-primary" %>
+</section>
+
+<section class="panel">
+  <% if @work_items.any? %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Status</th>
+            <th>Failure mode</th>
+            <th>Attempts</th>
+            <th>Created</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% @work_items.each do |item| %>
+            <tr>
+              <td><strong><%= item.name %></strong></td>
+
+              <td>
+                <span class="status-badge status-<%= item.status %>">
+                  <%= item.status.humanize %>
+                </span>
+              </td>
+
+              <td><%= item.failure_mode.humanize %></td>
+
+              <td><%= item.attempts_count %> / <%= item.max_attempts %></td>
+
+              <td><%= l(item.created_at, format: :short) %></td>
+
+              <td>
+                <%= link_to "Inspect",
+                      work_item_path(item),
+                      class: "text-link" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <div class="empty-state">
+      <h3>No tasks found</h3>
+      <p>Your submitted tasks will appear here.</p>
+    </div>
+  <% end %>
+</section>

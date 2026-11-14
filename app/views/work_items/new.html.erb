@@ -1,2 +1,70 @@
-<h1>WorkItems#new</h1>
-<p>Find me in app/views/work_items/new.html.erb</p>
+<section class="page-heading">
+  <div>
+    <h2>Create a task</h2>
+    <p>Submit a background task and choose how it behaves.</p>
+  </div>
+</section>
+
+<section class="form-panel">
+  <%= form_with model: @work_item do |form| %>
+
+    <% if @work_item.errors.any? %>
+      <div class="flash flash-alert">
+        <strong>Please correct the following:</strong>
+
+        <ul>
+          <% @work_item.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-group">
+      <%= form.label :name, "Task name" %>
+
+      <%= form.text_field :name,
+            placeholder: "Generate monthly report",
+            required: true %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :payload, "Task description / payload" %>
+
+      <%= form.text_area :payload,
+            rows: 4,
+            placeholder: "Describe the simulated task..." %>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :failure_mode, "Processing behaviour" %>
+
+      <%= form.select :failure_mode,
+            WorkItem.failure_modes.keys.map {
+              |mode| [mode.humanize, mode]
+            } %>
+
+      <small>
+        Choose whether the task succeeds, fails once, or always fails.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :max_attempts, "Maximum attempts" %>
+
+      <%= form.number_field :max_attempts,
+            min: 1,
+            max: 10,
+            required: true %>
+    </div>
+
+    <div class="form-actions">
+      <%= link_to "Cancel",
+            work_items_path,
+            class: "button button-secondary" %>
+
+      <%= form.submit "Queue task",
+            class: "button button-primary" %>
+    </div>
+  <% end %>
+</section>
