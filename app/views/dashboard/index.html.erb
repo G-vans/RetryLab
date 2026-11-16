@@ -1,37 +1,39 @@
+
 <section class="page-heading">
   <div>
+    <span class="eyebrow">WORKSPACE / OVERVIEW</span>
     <h2>Overview</h2>
-    <p>Monitor task execution and recovery activity.</p>
+    <p>A snapshot of background processing activity and task health.</p>
   </div>
+
+  <%= link_to "New task", new_work_item_path, class: "button button-primary" %>
 </section>
 
-<section class="metrics-grid">
+<section class="metrics-grid" aria-label="Task status summary">
   <% [
-    ["Queued", "queued", "metric-blue"],
-    ["Processing", "processing", "metric-purple"],
-    ["Retry scheduled", "retry_scheduled", "metric-orange"],
-    ["Succeeded", "succeeded", "metric-green"],
-    ["Dead lettered", "dead_lettered", "metric-red"]
+    ["Queued", "queued", "metric-neutral"],
+    ["Processing", "processing", "metric-neutral"],
+    ["Retry scheduled", "retry_scheduled", "metric-warning"],
+    ["Succeeded", "succeeded", "metric-success"],
+    ["Dead lettered", "dead_lettered", "metric-danger"]
   ].each do |label, key, css_class| %>
-
-    <div class="metric-card <%= css_class %>">
+    <article class="metric-card <%= css_class %>">
       <span class="metric-label"><%= label %></span>
-
-      <strong class="metric-value">
-        <%= @counts.fetch(key, 0) %>
-      </strong>
-    </div>
+      <strong class="metric-value"><%= @counts.fetch(key, 0) %></strong>
+      <span class="metric-caption">Tasks</span>
+    </article>
   <% end %>
 </section>
 
 <section class="panel">
   <div class="panel-header">
     <div>
+      <span class="eyebrow">ACTIVITY</span>
       <h2>Recent tasks</h2>
-      <p>Latest background processing activity.</p>
+      <p>The latest tasks submitted for background processing.</p>
     </div>
 
-    <%= link_to "View all", work_items_path, class: "text-link" %>
+    <%= link_to "View all tasks", work_items_path, class: "text-link" %>
   </div>
 
   <% if @recent_work_items.any? %>
@@ -43,7 +45,7 @@
             <th>Status</th>
             <th>Attempts</th>
             <th>Created</th>
-            <th></th>
+            <th><span class="sr-only">Actions</span></th>
           </tr>
         </thead>
 
@@ -51,24 +53,32 @@
           <% @recent_work_items.each do |item| %>
             <tr>
               <td>
-                <strong><%= item.name %></strong>
+                <div class="table-primary">
+                  <%= item.name %>
+                </div>
+                <div class="table-secondary">
+                  ID #<%= item.id %>
+                </div>
               </td>
 
               <td>
                 <span class="status-badge status-<%= item.status %>">
+                  <span class="status-indicator"></span>
                   <%= item.status.humanize %>
                 </span>
               </td>
 
-              <td>
-                <%= item.attempts_count %> / <%= item.max_attempts %>
+              <td class="tabular">
+                <%= item.attempts_count %>
+                <span class="muted">/ <%= item.max_attempts %></span>
               </td>
 
-              <td><%= l(item.created_at, format: :short) %></td>
+              <td class="muted">
+                <%= l(item.created_at, format: :short) %>
+              </td>
 
-              <td>
-                <%= link_to "Inspect", work_item_path(item),
-                      class: "text-link" %>
+              <td class="table-action">
+                <%= link_to "Inspect", work_item_path(item), class: "text-link" %>
               </td>
             </tr>
           <% end %>
@@ -77,9 +87,9 @@
     </div>
   <% else %>
     <div class="empty-state">
+      <div class="empty-state-mark">—</div>
       <h3>No tasks yet</h3>
-      <p>Create a task to see background processing in action.</p>
-
+      <p>Tasks submitted for processing will appear here.</p>
       <%= link_to "Create your first task",
             new_work_item_path,
             class: "button button-primary" %>
