@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_13_113744) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_16_122354) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -27,6 +27,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_13_113744) do
     t.datetime "updated_at", null: false
     t.index ["work_item_id", "attempt_number"], name: "index_execution_attempts_on_work_item_id_and_attempt_number", unique: true
     t.index ["work_item_id"], name: "index_execution_attempts_on_work_item_id"
+  end
+
+  create_table "payment_transactions", force: :cascade do |t|
+    t.integer "amount_minor_units", null: false
+    t.string "currency", null: false
+    t.string "status", default: "pending", null: false
+    t.string "provider", null: false
+    t.string "provider_reference"
+    t.string "idempotency_key", null: false
+    t.text "description"
+    t.string "failure_code"
+    t.text "failure_message"
+    t.datetime "requested_at"
+    t.datetime "completed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["idempotency_key"], name: "index_payment_transactions_on_idempotency_key", unique: true
+    t.index ["provider", "provider_reference"], name: "index_payment_transactions_on_provider_and_provider_reference", unique: true
+    t.index ["status"], name: "index_payment_transactions_on_status"
+    t.check_constraint "amount_minor_units > 0", name: "payment_transactions_positive_amount"
+    t.check_constraint "char_length(currency::text) = 3", name: "payment_transactions_currency_length"
+    t.check_constraint "status::text = ANY (ARRAY['pending'::character varying, 'processing'::character varying, 'succeeded'::character varying, 'failed'::character varying, 'unknown'::character varying]::text[])", name: "payment_transactions_valid_status"
   end
 
   create_table "work_items", force: :cascade do |t|
