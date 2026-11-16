@@ -1,9 +1,21 @@
 require "application_system_test_case"
 
 class WorkItemsTest < ApplicationSystemTestCase
-  # test "visiting the index" do
-  #   visit work_items_url
-  #
-  #   assert_selector "h1", text: "WorkItems"
-  # end
+  test "user creates a background task" do
+    visit new_work_item_path
+
+    fill_in "Task name", with: "Monthly report"
+
+    fill_in "Task description / payload",
+            with: "Generate monthly report"
+
+    select "Succeed", from: "Processing behaviour"
+
+    fill_in "Maximum attempts", with: "3"
+
+    click_on "Queue task"
+
+    assert_text "Task was successfully queued."
+    assert_text "Monthly report"
+  end
 end

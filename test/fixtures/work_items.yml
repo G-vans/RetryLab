@@ -1,27 +1,27 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+successful_task:
+  name: Successful task
+  payload: Generate a test report
+  status: queued
+  failure_mode: succeed
+  attempts_count: 0
+  max_attempts: 3
+  idempotency_key: successful-task-key
 
-one:
-  name: MyString
-  payload: MyText
-  status: MyString
-  failure_mode: MyString
-  attempts_count: 1
-  max_attempts: 1
-  next_run_at: 2026-11-13 14:35:47
-  last_error: MyText
-  idempotency_key: MyString
-  started_at: 2026-11-13 14:35:47
-  completed_at: 2026-11-13 14:35:47
+fail_once_task:
+  name: Temporary failure task
+  payload: Simulate one failure
+  status: queued
+  failure_mode: fail_once
+  attempts_count: 0
+  max_attempts: 3
+  idempotency_key: fail-once-task-key
 
-two:
-  name: MyString
-  payload: MyText
-  status: MyString
-  failure_mode: MyString
-  attempts_count: 1
-  max_attempts: 1
-  next_run_at: 2026-11-13 14:35:47
-  last_error: MyText
-  idempotency_key: MyString
-  started_at: 2026-11-13 14:35:47
-  completed_at: 2026-11-13 14:35:47
+always_fail_task:
+  name: Permanent failure task
+  payload: Simulate repeated failure
+  status: queued
+  failure_mode: always_fail
+  attempts_count: 0
+  max_attempts: 2
+  idempotency_key: always-fail-task-key
+  

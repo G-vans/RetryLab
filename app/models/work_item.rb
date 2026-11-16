@@ -5,7 +5,7 @@ class WorkItem < ApplicationRecord
 
   enum :status, {
     queued: "queued",
-    processsing: "processing",
+    processing: "processing",
     retry_scheduled: "retry_scheduled",
     succeeded: "succeeded",
     dead_lettered: "dead_lettered"
