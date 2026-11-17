@@ -1,5 +1,8 @@
 
 class PaymentTransaction < ApplicationRecord
+
+  has_many :payment_attempts, dependent: :restrict_with_error
+
   enum :status, {
     pending: "pending",
     processing: "processing",

@@ -1,0 +1,25 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  payment_transaction: one
+  attempt_number: 1
+  provider: MyString
+  status: MyString
+  provider_request_id: MyString
+  provider_reference: MyString
+  error_code: MyString
+  error_message: MyText
+  started_at: 2026-11-16 15:49:03
+  finished_at: 2026-11-16 15:49:03
+
+two:
+  payment_transaction: two
+  attempt_number: 1
+  provider: MyString
+  status: MyString
+  provider_request_id: MyString
+  provider_reference: MyString
+  error_code: MyString
+  error_message: MyText
+  started_at: 2026-11-16 15:49:03
+  finished_at: 2026-11-16 15:49:03
