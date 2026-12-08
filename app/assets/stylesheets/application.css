@@ -1,6 +1,6 @@
 
 /* --------------------------------------------------
-   PayOps Labs — neutral operations workspace
+   RetryLab — operations workspace
    -------------------------------------------------- */
 
    :root {
@@ -316,7 +316,7 @@
   
   .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 12px;
     margin-bottom: 22px;
   }
@@ -519,6 +519,12 @@
     background: var(--danger-bg);
     border-color: #f0dddd;
     color: var(--danger);
+  }
+
+  .status-unknown {
+    background: var(--warning-bg);
+    border-color: #f0e5d4;
+    color: var(--warning);
   }
   
   /* Empty states */

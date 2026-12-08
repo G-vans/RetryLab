@@ -33,4 +33,12 @@ class WorkItemTest < ActiveSupport::TestCase
 
     assert item.can_manually_retry?
   end
+
+  test "identifies unknown tasks as manually retryable and terminal" do
+    item = work_items(:successful_task)
+    item.update!(status: :unknown)
+
+    assert item.terminal?
+    assert item.can_manually_retry?
+  end
 end

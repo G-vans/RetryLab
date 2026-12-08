@@ -16,13 +16,20 @@ class WorkItemsController < ApplicationController
   end
 
   def create
-    @work_item = WorkItem.new(work_item_params)
+    result = WorkItems::Submit.new(work_item_params).call
+    @work_item = result.work_item
 
-    if @work_item.save
-      ProcessWorkItemJob.perform_later(@work_item.id)
+    if result.persisted?
+      OutboxDispatcher.call unless result.duplicate
 
-      redirect_to @work_item,
-                  notice: "Task was successfully queued."
+      notice =
+        if result.duplicate
+          "Task already submitted for this idempotency key."
+        else
+          "Task was successfully queued."
+        end
+
+      redirect_to @work_item, notice: notice
     else
       render :new, status: :unprocessable_entity
     end
@@ -49,7 +56,8 @@ class WorkItemsController < ApplicationController
       :name,
       :payload,
       :failure_mode,
-      :max_attempts
+      :max_attempts,
+      :idempotency_key
     )
   end
 end

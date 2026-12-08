@@ -45,7 +45,20 @@
             } %>
 
       <small>
-        Choose whether the task succeeds, fails once, or always fails.
+        Succeed, fail once (then succeed), retry until exhausted,
+        fail permanently, or return an unknown/ambiguous outcome.
+      </small>
+    </div>
+
+    <div class="form-group">
+      <%= form.label :idempotency_key, "Idempotency key (optional)" %>
+
+      <%= form.text_field :idempotency_key,
+            placeholder: "Leave blank to generate a unique key" %>
+
+      <small>
+        Re-submitting the same key returns the existing task instead of
+        creating a duplicate.
       </small>
     </div>
 

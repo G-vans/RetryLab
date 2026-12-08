@@ -15,7 +15,8 @@
     ["Processing", "processing", "metric-neutral"],
     ["Retry scheduled", "retry_scheduled", "metric-warning"],
     ["Succeeded", "succeeded", "metric-success"],
-    ["Dead lettered", "dead_lettered", "metric-danger"]
+    ["Dead lettered", "dead_lettered", "metric-danger"],
+    ["Unknown", "unknown", "metric-warning"]
   ].each do |label, key, css_class| %>
     <article class="metric-card <%= css_class %>">
       <span class="metric-label"><%= label %></span>

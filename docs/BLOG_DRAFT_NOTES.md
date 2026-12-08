@@ -1,53 +1,47 @@
-# Blog draft notes: RetryLab / PayOps Labs
+# Blog draft notes: RetryLab
 
-Working notes for a later technical post. Snippets are copied from the repo as of December 2026. They are a drafting kit, not the finished article.
+Working notes for a technical post. Reliability work landed in the repo (leases, outbox, typed errors, caller idempotency keys). Keep the name **RetryLab**. Do not brand this as PayOps Labs.
 
-**Suggested title:** Building a Background Job Failure Recovery System in Ruby on Rails
+**Suggested title:** Building a Retryable Background Job Workflow in Ruby on Rails: Attempts, Backoff and Dead Letters
 
 **Stack:** Ruby 3.2+, Rails 8.1, PostgreSQL, Active Job, Solid Queue, ERB, Minitest.
+
+**Companion docs:** `README.md`, `docs/ARCHITECTURE.md`, `docs/ENGINEERING_DECISIONS.md`, `docs/TEST_PLAN.md`.
 
 ---
 
 ## 1. Status snapshot (use this as the intro framing)
 
-RetryLab is a small Rails app that demonstrates **application-level** job lifecycle, retries, exponential backoff, dead-lettering, and an operator dashboard.
+RetryLab demonstrates an **application-level** retry lifecycle. Solid Queue persists and runs jobs. The app owns task state, execution history, backoff, dead letters, outbox enqueue, and stale-lease recovery.
 
-Solid Queue is the queue backend (persist + execute + delay). The app owns:
-
-- task state
-- execution history
-- retry policy
-- dead-letter handling
-- manual recovery
-
-The UI was later rebranded **PayOps Labs / Payment operations**. The live product is still the generic `WorkItem` demo. Payment models exist but are not wired into jobs or the UI.
+The interesting article is honest: a retry lifecycle is not automatically a crash-safe payment system.
 
 | Slice | Progress |
 |---|---|
-| v1 app (submit, process, retry, dashboard) | ~85–90% |
-| Blog-facing docs and README | ~15% |
-| Payments domain (v2) | ~20% |
+| v1 app (submit, process, retry, dashboard) | Done |
+| Crash recovery (processing lease) | Done |
+| Transactional outbox | Done |
+| Caller idempotency keys | Done |
+| Typed errors + `unknown` | Done |
+| Tests including concurrent claim | Done |
+| README / architecture / decisions | Done |
+| Payments domain | Unfinished on purpose |
 
-**For the post:** write about the work-item system that actually runs. Mention payments only as a possible next domain, or skip them until that slice is real.
+**For the post:** write the work-item system. Use payments only as the “what I would not do yet” section.
 
 ---
 
 ## 2. Suggested article outline
 
-1. Why background jobs exist (HTTP request vs slow / flaky work).
-2. The problem: what happens when an async task fails.
-3. Existing tools: Sidekiq, Solid Queue, Mission Control Jobs — and why this app does not replace them.
-4. Architecture: Rails → Active Job → Solid Queue → worker → processor.
-5. Modelling task lifecycle states.
-6. Recording execution attempts as first-class rows.
-7. Exponential backoff.
-8. Dead-lettering exhausted jobs.
-9. Idempotency and duplicate execution.
-10. Row locks and concurrency.
-11. Operational dashboard.
-12. Testing failure scenarios.
-13. Limitations (be honest).
-14. What I would change for production / a payments domain.
+1. Why I wanted to understand background job reliability.
+2. Why `perform_later` is only the beginning.
+3. Modelling a task separately from its execution attempts.
+4. Implementing retries and exponential backoff.
+5. Using row locks to protect task claiming.
+6. Building a dashboard for inspecting failures.
+7. Discovering the first implementation’s gaps (stuck `processing`, non-atomic enqueue, fake idempotency).
+8. Improving crash recovery, the outbox, and request idempotency.
+9. What I would consider before using the same design for payments.
 
 ---
 
